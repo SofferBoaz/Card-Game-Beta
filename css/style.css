@@ -1,0 +1,480 @@
+body {
+    font-family: monospace;
+    background-color: #1a1a2e;
+    color: #e94560;
+    text-align: center;
+
+    /* NEW: Flexbox setup to hold the game dead-center on the screen */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden; /* Stops ugly scrollbars from appearing when scaling */
+}
+
+#game-container {
+    /* NEW: The Fixed "Native Resolution" for your game */
+    width: 800px;
+    height: 600px;
+
+    background: url('../img/background.png') center/cover no-repeat;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+
+    /* Ensures the scale zooming happens from the dead center */
+    position: relative;
+    box-sizing: border-box;
+    transform-origin: center center;
+}
+
+.stats { display: flex; justify-content: space-around; font-size: 1.2em; margin-bottom: 5px; background: url('../img/bar.png') center/100% 100% no-repeat; padding: 10px; border-radius: 5px; color: white; }
+
+.btn { 
+    background: url('../img/ui/button.png') center/100% 100% no-repeat; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    margin: 5px; 
+    cursor: pointer; 
+    border-radius: 0; 
+    font-weight: bold; 
+    font-family: monospace;
+    text-shadow: 1px 1px 2px black;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn:hover:not(:disabled) { 
+    background: url('../img/ui/button2.png') center/100% 100% no-repeat;
+    transform: scale(1.05);
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; filter: grayscale(1); }
+
+.btn-icon-text img {
+    width: 1.2em;
+    height: 1.2em;
+    object-fit: contain;
+}
+
+.board { display: flex; flex-direction: column; gap: 10px; margin-top: -15px; margin-bottom: 5px; }
+.row { display: flex; justify-content: center; gap: 15px; }
+
+.lane-slot {
+    width: 90px;
+    height: 120px;
+
+    /* Replaced the blue background with your slot.png image */
+    background: url('../img/slot.png') center/100% 100% no-repeat;
+    background-color: transparent;
+
+    border: none; /* Removed the dashed border so the image stands out */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    position: relative;
+    cursor: pointer;
+    transition: filter 0.2s; /* Smooth transition for the hover effect */
+}
+
+/* Lights up the slot image slightly when you hover over it */
+.lane-slot:hover {
+   /* filter: brightness(1.3); */
+}
+
+.card {
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+}
+
+.card-stats { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.1em; z-index: 2; }
+
+/* Margin-top reduced to pull cards up towards mana bar */
+.hand {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-top: -45px;
+    min-height: 140px;
+}
+
+.hand-card {
+    width: 90px;
+    height: 120px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    background: #111;
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-shadow: 1px 1px 3px black;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s ease;
+    z-index: 1;
+    margin-left: 0;
+    box-shadow: none;
+}
+
+.player-hand .hand-card {
+    margin-left: -30px;
+    box-shadow: -3px 0 6px rgba(0,0,0,0.6);
+}
+.player-hand .hand-card:first-child {
+    margin-left: 0;
+    box-shadow: none;
+}
+
+.hand-card:hover {
+    transform: translateY(-40px) scale(1.3);
+    z-index: 10;
+    border-color: #4bcffa;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+}
+
+.hand-card.selected {
+    border-color: #e94560;
+    transform: translateY(-20px) scale(1.1);
+    z-index: 5;
+}
+
+.toy-icon {
+    position: relative;
+    width: 2.5em; height: 2.5em;
+    background: transparent; /* Forces the dark circle to vanish */
+    border: none;            /* Removes the blue ring */
+    display: flex; align-items: center; justify-content: center;
+    cursor: help;
+}
+
+.toy-icon::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 120%; left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 0.8em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 100;
+    border: 1px solid #4bcffa;
+}
+
+.toy-icon:hover::after {
+    opacity: 1;
+}
+
+.mana-bar { color: #4bcffa; font-weight: bold; font-size: 1.2em; margin: 0; }
+#view-deck-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 40px;
+
+    /* Sets view.png as the background image */
+    background: url('../img/view.png') center/contain no-repeat;
+    background-color: transparent;
+
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s;
+}
+
+#view-deck-btn:hover {
+    transform: scale(1.1); /* Adds the bouncy hover effect */
+}
+
+#deck-modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('../img/background.png') center/cover no-repeat;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.deck-modal-content {
+    background: url('../img/background.png') center/cover no-repeat;
+    width: 90%;
+    height: 85%;
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+    overflow-x: hidden; /* <--- ADD THIS LINE HERE */
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2em;
+    cursor: pointer;
+    color: #e94560;
+}
+
+.deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 15px;
+    overflow-y: auto;
+    padding: 20px 10px;
+    justify-content: center;
+    align-items: start;
+    flex-grow: 1;
+}
+
+.deck-grid-card {
+    margin-left: 0 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5) !important;
+    transition: transform 0.2s;
+}
+
+.deck-grid-card:hover {
+    transform: scale(1.2) !important;
+    z-index: 10 !important;
+}
+
+@keyframes playerAttack {
+    0% { transform: translateY(0) scale(1); z-index: 10; }
+    30% { transform: translateY(15px) scale(1.1); z-index: 10; }
+    80% { transform: translateY(-70px) scale(1.2); z-index: 10; }
+    100% { transform: translateY(0) scale(1); z-index: 1; }
+}
+@keyframes enemyAttack {
+    0% { transform: translateY(0) scale(1); z-index: 10; }
+    30% { transform: translateY(-15px) scale(1.1); z-index: 10; }
+    80% { transform: translateY(70px) scale(1.2); z-index: 10; }
+    100% { transform: translateY(0) scale(1); z-index: 1; }
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px) rotate(-3deg); }
+    40%, 80% { transform: translateX(5px) rotate(3deg); }
+}
+/* --- NEW CARD ANIMATIONS --- */
+
+@keyframes placeCardAnim {
+    0% { transform: translateY(200px) scale(0.5) rotate(-10deg); opacity: 0; z-index: 100;}
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; z-index: 1;}
+}
+.anim-place-card {
+    animation: placeCardAnim 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardDeathSpin {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); filter: brightness(1) drop-shadow(0 0 0 red); }
+    30% { transform: translate(-10px, -20px) rotate(-15deg) scale(1.1); filter: brightness(2) drop-shadow(0 0 20px red); }
+    100% { transform: translate(200px, -400px) rotate(360deg) scale(0.5); opacity: 0; filter: brightness(0.5); }
+}
+.anim-card-death {
+    animation: cardDeathSpin 0.5s ease-in forwards;
+    pointer-events: none; /* Stops the player from clicking it while it dies */
+}
+
+.anim-player-attack { animation: playerAttack 0.4s ease-in-out; }
+.anim-enemy-attack { animation: enemyAttack 0.4s ease-in-out; }
+.anim-shake { animation: shake 0.3s ease-in-out; }
+
+/* Blood Effect */
+.blood-effect {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2500;
+    object-fit: contain;
+}
+
+@keyframes bloodFade {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.anim-blood {
+    animation: bloodFade 1s ease-out forwards;
+}
+
+/* Custom Tooltip */
+.custom-tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 2px solid #4bcffa;
+    font-size: 1.1em;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    font-family: monospace;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Modal Tabs */
+.modal-tabs {
+    display: flex; gap: 30px; margin-bottom: 20px;
+    justify-content: center; border-bottom: 2px solid #4bcffa; padding-bottom: 10px;
+}
+.tab-btn {
+    background: transparent; border: none; color: black;
+    font-size: 1.5em; font-weight: bold; cursor: pointer;
+    opacity: 0.4; transition: opacity 0.2s, color 0.2s; text-shadow: none;
+}
+.tab-btn:hover { opacity: 0.8; }
+.tab-btn.active { opacity: 1; color: #ff4757; }
+
+/* Toys Collection Grid */
+.toys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.toy-card {
+    width: 120px; height: 120px;
+    background: url('../img/tile2.png') center/cover no-repeat;
+    border: 2px solid #4bcffa; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: help; position: relative; text-align: center; padding: 10px; box-sizing: border-box;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+}
+
+.toy-card.locked {
+    border-color: #555;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../img/tile2.png') center/cover no-repeat;
+}
+
+.toy-card.locked .toy-icon-large {
+    filter: grayscale(100%) opacity(40%);
+}
+.toy-name { color: white; font-weight: bold; font-size: 0.9em; }
+.toy-card.locked .toy-name { color: #888; }
+
+/* Tooltip popups for the collection */
+.toy-card::after {
+    content: attr(data-tooltip); position: absolute;
+    top: 100%; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.9); color: white;
+    padding: 8px 12px; border-radius: 6px;
+
+    /* NEW: Forces the text to wrap into multiple lines! */
+    white-space: normal;
+    width: max-content;
+    max-width: 180px;
+    text-align: center;
+
+    font-size: 0.9em; pointer-events: none; opacity: 0;
+    transition: opacity 0.2s; z-index: 100; border: 1px solid #4bcffa; margin-top: 5px;
+}
+.toy-card.locked::after { border-color: #ff4757; color: #ff4757; }
+.toy-card:hover::after { opacity: 1; }
+
+/* --- NEW CARD ANIMATIONS --- */
+
+@keyframes placeCardAnim {
+    0% { transform: translateY(150px) scale(1.2) rotate(10deg); opacity: 0; }
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+.anim-place-card {
+    animation: placeCardAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardDeathSpin {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); filter: brightness(1) drop-shadow(0 0 0 red); z-index: 100; }
+    20% { transform: translate(-20px, -30px) rotate(-15deg) scale(1.1); filter: brightness(1.5) drop-shadow(0 0 10px red); z-index: 100; }
+    100% { transform: translate(300px, -800px) rotate(540deg) scale(0.3); opacity: 0; filter: brightness(0.5); z-index: 100; }
+}
+.anim-card-death {
+    animation: cardDeathSpin 0.4s ease-in forwards !important;
+    pointer-events: none;
+}
+
+/* --- LEAF BOSS HEAL ANIMATION --- */
+@keyframes healPlusAnim {
+    0% { transform: scale(0); opacity: 0; }
+    30% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+.heal-plus {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1000;
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 5px #20bf6b);
+}
+
+/* --- WATER BOSS RAIN ANIMATION --- */
+@keyframes rainDropAnim {
+    0% { transform: translateY(-50px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(650px); opacity: 0; }
+}
+.rain-drop {
+    position: absolute;
+    top: -50px;
+    pointer-events: none;
+    z-index: 2000;
+    width: 15px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- FIRE BOSS FIREWALL ANIMATION --- */
+@keyframes firewallAnim {
+    0% { transform: translateX(-50%) translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    35% { transform: translateX(-50%) translateY(-280px); opacity: 1; }
+    65% { transform: translateX(-50%) translateY(-280px); opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(-50%) translateY(0); opacity: 0; }
+}
+.firewall-effect {
+    position: absolute;
+    bottom: -500px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 600px;
+    pointer-events: none;
+    z-index: 3000;
+    object-fit: contain;
+}

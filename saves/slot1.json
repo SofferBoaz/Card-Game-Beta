@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "totalCoins": 0,
+    "totalPoints": 0,
+    "legendariesDefeated": 0,
+    "totalHpGained": 0,
+    "totalFightsWon": 0,
+    "totalCardsFrozen": 0,
+    "totalCardsBought": 0,
+    "totalEnemyCardsDefeated": 0,
+    "totalDamageReceived": 0,
+    "hasControlled4FireCats": false,
+    "bossesDefeated": [],
+    "cardsPlayed": {},
+    "enemyCardsDestroyed": {},
+    "unlockedToys": [
+      "yarn_ball",
+      "laser_pointer",
+      "newspaper",
+      "litter_box",
+      "water_bowl",
+      "catnip"
+    ],
+    "unlockedCards": [
+      "cafee",
+      "caire",
+      "catano",
+      "catfire",
+      "catlet",
+      "catnami",
+      "clout",
+      "ice cube",
+      "catus",
+      "clower",
+      "leaf cat",
+      "tree cat"
+    ],
+    "ownedCards": {
+      "cafee": 2,
+      "caire": 2,
+      "catano": 2,
+      "catfire": 2,
+      "catlet": 2,
+      "catnami": 2,
+      "clout": 2,
+      "ice cube": 2,
+      "catus": 2,
+      "clower": 2,
+      "leaf cat": 2,
+      "tree cat": 2
+    },
+    "savedDecks": []
+  }
+}

@@ -1,0 +1,15 @@
+const TOY_DATABASE = {
+    'yarn_ball': { id: 'yarn_ball', name: 'Yarn Ball', description: 'Start each battle with +1 Max Mana.', icon: 'img/items/yarn ball.png', unlockCondition: null },
+    'laser_pointer': { id: 'laser_pointer', name: 'Laser Pointer', description: 'Your first attack each battle deals +2 damage.', icon: 'img/items/laser pointer.png', unlockCondition: null },
+    'premium_catnip': { id: 'premium_catnip', name: 'Premium Catnip', description: 'Heal 10 HP after winning a battle.', icon: 'img/items/premium catnip.png', unlockCondition: (stats) => stats.totalCoins >= 100, unlockProgress: (stats) => `Gain ${Math.max(0, 100 - stats.totalCoins)} more coins.` },
+
+    'food_bowl': { id: 'food_bowl', name: 'Food Bowl', description: '+1 HP to all your played cards.', icon: 'img/items/food bowl.png', unlockCondition: (stats) => stats.totalHpGained >= 1000, unlockProgress: (stats) => `Heal ${Math.max(0, 1000 - stats.totalHpGained)} more HP.` },
+    'scratching_post': { id: 'scratching_post', name: 'Scratching Post', description: '+3 Attack to the first card played each battle.', icon: 'img/items/scratching pole.png', unlockCondition: (stats) => stats.totalFightsWon >= 10, unlockProgress: (stats) => `Win ${Math.max(0, 10 - stats.totalFightsWon)} more fights.` },
+    'pheromones': { id: 'pheromones', name: 'Pheromones', description: 'Attacking an enemy card has a 30% chance to freeze it.', icon: 'img/items/pheromones.png', unlockCondition: (stats) => stats.totalCardsFrozen >= 50, unlockProgress: (stats) => `Freeze ${Math.max(0, 50 - stats.totalCardsFrozen)} more cards.` },
+    'newspaper': { id: 'newspaper', name: 'Newspaper', description: 'Gain +5 Health after every fight.', icon: 'img/items/newspaper.png', unlockCondition: null },
+    'litter_box': { id: 'litter_box', name: 'Litter Box', description: 'Gain 5 extra coins from each fight.', icon: 'img/items/litter box.png', unlockCondition: null },
+    'water_bowl': { id: 'water_bowl', name: 'Water Bowl', description: 'Water cards cost 1 less (minimum 0).', icon: 'img/items/water bowl.png', unlockCondition: null },
+    'catnip': { id: 'catnip', name: 'Catnip', description: 'Heal 1 HP at the start of each turn.', icon: 'img/items/catnip.png', unlockCondition: null },
+    'dead_bird': { id: 'dead_bird', name: 'Dead Bird', description: 'Cards in the shop are half price.', icon: 'img/items/bird.png', unlockCondition: (stats) => stats.totalCardsBought >= 20, unlockProgress: (stats) => `Buy ${Math.max(0, 20 - stats.totalCardsBought)} more cards.` },
+    'fish_bone': { id: 'fish_bone', name: 'Fish Bone', description: 'Gain 1 Mana when killing an enemy card.', icon: 'img/items/fish bone.png', unlockCondition: (stats) => stats.totalEnemyCardsDefeated >= 100, unlockProgress: (stats) => `Defeat ${Math.max(0, 100 - stats.totalEnemyCardsDefeated)} more enemy cards.` }
+};

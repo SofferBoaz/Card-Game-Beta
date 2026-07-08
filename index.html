@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dungeon Card Battler</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-container">
+    <div class="stats">
+        <div style="color: #ff4757; margin-right: 30px;">
+            <img src="img/hp icon.png" alt="HP" style="width: 2em; height: 2em; vertical-align: middle;"> <span id="player-hp">30</span>
+        </div>
+
+        <div style="color: gold;">
+            <img src="img/coin icon.png" alt="Coins" style="width: 2.5em; height: 2.5em; vertical-align: middle;"> <span id="player-coins">0</span>
+        </div>
+
+        <div id="deck-count-display" style="display:none;"><img src="img/card back.png" style="width: 2.5em; height: 2.7em; vertical-align: middle;"><span id="deck-count">0</span></div>
+        <div id="player-toys" style="display: flex; gap: 10px; margin-left: 20px;"></div>
+        <button id="main-menu-btn" style="display:none; margin-left: auto; margin-right: 10px; background: none; border: none; cursor: pointer; width: 50px; height: 50px; padding: 0;" onclick="handleBackToMenu()">
+            <img src="img/ui/home.png" style="width: 100%; height: 100%; object-fit: contain;">
+        </button>
+    </div>
+    <div id="view-area"></div>
+
+    <button id="view-deck-btn" style="display:none;" onclick="toggleDeckView()"></button>
+    <div id="unlock-modal" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 300; align-items: center; justify-content: center;">
+
+        <div style="background: url('img/tile2.png') center/cover no-repeat; padding: 30px; border-radius: 12px; border: 2px solid #222; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); min-width: 300px;">
+
+            <h2 style="color: #4bcffa; text-shadow: 1px 1px 3px black; margin-top: 0; font-size: 1.8em;">New Toy Unlocked!</h2>
+
+            <div id="unlock-content" style="margin: 20px 0;"></div>
+
+            <button onclick="closeUnlockModal()" style="margin-top: 10px; width: 120px; height: 60px; background: url('img/next.png') center/contain no-repeat; background-color: transparent; border: none; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"></button>
+        </div>
+    </div>
+    <div id="deck-modal" style="display: none;">
+        <div class="deck-modal-content" style="max-height: 80vh; overflow-y: auto;">
+            <span class="close-btn" onclick="toggleDeckView()">
+                <img src="img/ui/x.png" style="width: 40px; height: 40px; object-fit: contain;">
+            </span>
+
+            <div class="modal-tabs">
+                <button id="tab-deck" class="tab-btn active" onclick="switchModalTab('deck')">Your Deck</button>
+                <button id="tab-toys" class="tab-btn" onclick="switchModalTab('toys')">Toys Collection</button>
+            </div>
+
+            <div id="deck-grid" class="deck-grid"></div>
+            <div id="toys-grid" class="toys-grid" style="display: none;"></div>
+        </div>
+    </div>
+</div>
+<script src="js/models/Globals.js"></script>
+<script src="js/models/ToyDatabase.js"></script>
+<script src="js/models/Card.js"></script>
+<script src="js/models/CardDatabase.js"></script>
+<script src="js/models/Room.js"></script>
+<script src="js/models/Player.js"></script>
+<script src="js/systems/SaveSystem.js"></script>
+<script src="js/systems/SoundManager.js"></script>
+<script src="js/systems/MapSystem.js"></script>
+<script src="js/systems/BattleSystem.js"></script>
+<script src="js/systems/ShopSystem.js"></script>
+<script src="js/ui/UIManager.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
